@@ -10,3 +10,10 @@ typedef struct {
     int linea;
     int columna;
 } Apertura;
+
+typedef enum {
+    CODIGO,
+    COMENTARIO_LINEA,
+    COMENTARIO_BLOQUE,
+    TEXTO
+} Estado;
