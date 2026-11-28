@@ -1,2 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+
+#define MAX_APERTURAS 1024
+#define ROJO "\033[1;31m"
+#define RESTABLECER "\033[0m"
