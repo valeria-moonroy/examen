@@ -17,3 +17,12 @@ typedef enum {
     COMENTARIO_BLOQUE,
     TEXTO
 } Estado;
+int cierre_de(int simbolo)
+{
+    switch (simbolo) {
+        case '(': return ')';
+        case '[': return ']';
+        case '{': return '}';
+        default:  return 0;
+    }
+}
