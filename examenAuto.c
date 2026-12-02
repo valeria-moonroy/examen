@@ -26,3 +26,28 @@ int cierre_de(int simbolo)
         default:  return 0;
     }
 }
+int mostrar_codigo(FILE *archivo)
+{
+    int linea = 1;
+    int inicio_de_linea = 1;
+    int c;
+
+    while ((c = fgetc(archivo)) != EOF) {
+        if (inicio_de_linea) {
+            printf("%3d | ", linea);
+        }
+
+        putchar(c);
+        inicio_de_linea = c == '\n';
+
+        if (inicio_de_linea) {
+            linea++;
+        }
+    }
+
+    if (!inicio_de_linea) {
+        putchar('\n');
+    }
+
+    return ferror(archivo) ? 2 : 0;
+}
