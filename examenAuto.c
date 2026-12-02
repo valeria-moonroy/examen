@@ -75,5 +75,19 @@ void marcar_linea(FILE *archivo, int linea, int columna)
 
 int revisar_codigo(FILE *archivo)
 {
-    return ferror(archivo) ? 2 : 0;
+        int linea = 1;
+    int c;
+
+    while ((c = fgetc(archivo)) != EOF) {
+        if (c == '\n') {
+            linea++;
+        }
+    }
+
+    if (ferror(archivo)) {
+        fprintf(stderr, "Error de lectura en la línea %d.\n", linea);
+        return 2;
+    }
+
+    return 0;
 }
