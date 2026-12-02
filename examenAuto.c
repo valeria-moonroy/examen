@@ -51,3 +51,8 @@ int mostrar_codigo(FILE *archivo)
 
     return ferror(archivo) ? 2 : 0;
 }
+void marcar_linea(FILE *archivo, int linea, int columna)
+{
+    (void)archivo;
+    printf(ROJO "Error en línea %d, columna %d\n" RESTABLECER, linea, columna);
+}
