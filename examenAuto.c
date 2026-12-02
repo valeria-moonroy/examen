@@ -56,3 +56,18 @@ void marcar_linea(FILE *archivo, int linea, int columna)
     (void)archivo;
     printf(ROJO "Error en línea %d, columna %d\n" RESTABLECER, linea, columna);
 }
+    rewind(archivo);
+
+    int c;
+    int actual = 1;
+
+    while (actual < linea && (c = fgetc(archivo)) != EOF) {
+        if (c == '\n') {
+            actual++;
+        }
+    }
+
+    while ((c = fgetc(archivo)) != EOF && c != '\n') {
+        putchar(c);
+    }
+    putchar('\n');
