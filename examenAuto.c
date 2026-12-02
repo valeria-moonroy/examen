@@ -71,3 +71,5 @@ void marcar_linea(FILE *archivo, int linea, int columna)
         putchar(c);
     }
     putchar('\n');
+    
+        printf("%*s" ROJO "^\n" RESTABLECER, columna - 1, "");
