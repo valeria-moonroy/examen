@@ -53,9 +53,6 @@ int mostrar_codigo(FILE *archivo)
 }
 void marcar_linea(FILE *archivo, int linea, int columna)
 {
-    (void)archivo;
-    printf(ROJO "Error en línea %d, columna %d\n" RESTABLECER, linea, columna);
-}
     rewind(archivo);
 
     int c;
@@ -68,12 +65,15 @@ void marcar_linea(FILE *archivo, int linea, int columna)
     }
 
     while ((c = fgetc(archivo)) != EOF && c != '\n') {
-        putchar(c);
+        putchar(c == '\t' ? ' ' : c);
     }
-    putchar('\n');
 
-        printf("%*s" ROJO "^\n" RESTABLECER, columna - 1, "");
-        int revisar_codigo(FILE *archivo)
+    putchar('\n');
+    printf("%*s" ROJO "^\n" RESTABLECER, columna - 1, "");
+    printf(ROJO "Error en línea %d, columna %d\n" RESTABLECER, linea, columna);
+}
+
+int revisar_codigo(FILE *archivo)
 {
     return ferror(archivo) ? 2 : 0;
 }
