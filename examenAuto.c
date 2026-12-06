@@ -116,6 +116,16 @@ int revisar_codigo(FILE *archivo)
                 linea, columna);
         return 2;
     }
+        if (cantidad > 0) {
+        Apertura ultima = pila[cantidad - 1];
+        printf("Falta '%c' para cerrar '%c'.\n",
+               cierre_de(ultima.simbolo), ultima.simbolo);
+        marcar_linea(archivo, ultima.linea, ultima.columna);
+        return 1;
+    }
+
+    
 
     return 0;
+
 }
