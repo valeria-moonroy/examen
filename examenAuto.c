@@ -83,6 +83,17 @@ int revisar_codigo(FILE *archivo)
 
     while ((c = fgetc(archivo)) != EOF) {
         columna++;
+                if (c == '/') {
+            int siguiente = fgetc(archivo);
+
+            if (siguiente == '/') {
+                do {
+                    c = fgetc(archivo);
+                } while (c != '\n' && c != EOF);
+            } else if (siguiente != EOF) {
+                ungetc(siguiente, archivo);
+            }
+        }
 
         if (cierre_de(c) != 0) {
             if (cantidad == MAX_APERTURAS) {
