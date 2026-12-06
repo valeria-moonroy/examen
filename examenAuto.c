@@ -75,17 +75,35 @@ void marcar_linea(FILE *archivo, int linea, int columna)
 
 int revisar_codigo(FILE *archivo)
 {
-        int linea = 1;
+    int linea = 1;
+    int columna = 0;
     int c;
+    Apertura pila[MAX_APERTURAS];
+    int cantidad = 0;
 
     while ((c = fgetc(archivo)) != EOF) {
+        columna++;
+
+        if (cierre_de(c) != 0) {
+            if (cantidad == MAX_APERTURAS) {
+                Apertura ultima = pila[cantidad - 1];
+                fprintf(stderr, "Límite de aperturas en la línea %d.\n",
+                        ultima.linea);
+                return 2;
+            }
+
+            pila[cantidad++] = (Apertura){c, linea, columna};
+        }
+
         if (c == '\n') {
             linea++;
+            columna = 0;
         }
     }
 
     if (ferror(archivo)) {
-        fprintf(stderr, "Error de lectura en la línea %d.\n", linea);
+        fprintf(stderr, "Error de lectura en la línea %d tras %d caracteres.\n",
+                linea, columna);
         return 2;
     }
 
