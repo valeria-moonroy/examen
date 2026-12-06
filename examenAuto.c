@@ -107,8 +107,8 @@ int revisar_codigo(FILE *archivo)
         if (c == '\n') {
             linea++;
             columna = 0;
-        }
-    // Aquí termina el while.
+        }//cierra el if de salto de linea
+     } // cierra el while 
         
 
     if (ferror(archivo)) {
