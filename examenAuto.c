@@ -93,13 +93,23 @@ int revisar_codigo(FILE *archivo)
             }
 
             pila[cantidad++] = (Apertura){c, linea, columna};
-        }
+         } else if (c == ')' || c == ']' || c == '}') {
+            if (cantidad == 0 ||
+                cierre_de(pila[cantidad - 1].simbolo) != c) {
+                printf("Cierre inesperado: '%c'.\n", c);
+                marcar_linea(archivo, linea, columna);
+                return 1;
+            }
+
+            cantidad--;
+        } // Aquí termina el else if de los cierres.
 
         if (c == '\n') {
             linea++;
             columna = 0;
         }
-    }
+    // Aquí termina el while.
+        
 
     if (ferror(archivo)) {
         fprintf(stderr, "Error de lectura en la línea %d tras %d caracteres.\n",
