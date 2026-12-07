@@ -80,9 +80,22 @@ int revisar_codigo(FILE *archivo)
     int c;
     Apertura pila[MAX_APERTURAS];
     int cantidad = 0;
+        Estado estado = CODIGO;
+    int anterior = 0;
 
     while ((c = fgetc(archivo)) != EOF) {
         columna++;
+                if (estado == COMENTARIO_BLOQUE) {
+            if (anterior == '*' && c == '/') {
+                estado = CODIGO;
+            }
+            if (c == '\n') {
+                linea++;
+                columna = 0;
+            }
+            anterior = c;
+            continue;
+        }
                 if (c == '/') {
             int siguiente = fgetc(archivo);
 
@@ -90,6 +103,11 @@ int revisar_codigo(FILE *archivo)
                 do {
                     c = fgetc(archivo);
                 } while (c != '\n' && c != EOF);
+                        } else if (siguiente == '*') {
+                estado = COMENTARIO_BLOQUE;
+                anterior = 0;
+                columna++;
+                continue;
             } else if (siguiente != EOF) {
                 ungetc(siguiente, archivo);
             }
