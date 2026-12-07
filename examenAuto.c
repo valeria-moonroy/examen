@@ -80,32 +80,40 @@ int revisar_codigo(FILE *archivo)
     int c;
     Apertura pila[MAX_APERTURAS];
     int cantidad = 0;
-        Estado estado = CODIGO;
+    Estado estado = CODIGO;
     int anterior = 0;
+    int linea_comentario = 0;
+    int columna_comentario = 0;
 
     while ((c = fgetc(archivo)) != EOF) {
         columna++;
-                if (estado == COMENTARIO_BLOQUE) {
+
+        if (estado == COMENTARIO_BLOQUE) {
             if (anterior == '*' && c == '/') {
                 estado = CODIGO;
             }
+
             if (c == '\n') {
                 linea++;
                 columna = 0;
             }
+
             anterior = c;
             continue;
         }
-                if (c == '/') {
+
+        if (c == '/') {
             int siguiente = fgetc(archivo);
 
             if (siguiente == '/') {
                 do {
                     c = fgetc(archivo);
                 } while (c != '\n' && c != EOF);
-                        } else if (siguiente == '*') {
+            } else if (siguiente == '*') {
                 estado = COMENTARIO_BLOQUE;
                 anterior = 0;
+                linea_comentario = linea;
+                columna_comentario = columna;
                 columna++;
                 continue;
             } else if (siguiente != EOF) {
@@ -122,7 +130,7 @@ int revisar_codigo(FILE *archivo)
             }
 
             pila[cantidad++] = (Apertura){c, linea, columna};
-         } else if (c == ')' || c == ']' || c == '}') {
+        } else if (c == ')' || c == ']' || c == '}') {
             if (cantidad == 0 ||
                 cierre_de(pila[cantidad - 1].simbolo) != c) {
                 printf("Cierre inesperado: '%c'.\n", c);
@@ -131,21 +139,27 @@ int revisar_codigo(FILE *archivo)
             }
 
             cantidad--;
-        } // Aquí termina el else if de los cierres.
+        }
 
         if (c == '\n') {
             linea++;
             columna = 0;
-        }//cierra el if de salto de linea
-     } // cierra el while 
-        
+        }
+    }
 
     if (ferror(archivo)) {
         fprintf(stderr, "Error de lectura en la línea %d tras %d caracteres.\n",
                 linea, columna);
         return 2;
     }
-        if (cantidad > 0) {
+
+    if (estado == COMENTARIO_BLOQUE) {
+        puts("Falta cerrar el comentario con */.");
+        marcar_linea(archivo, linea_comentario, columna_comentario);
+        return 1;
+    }
+
+    if (cantidad > 0) {
         Apertura ultima = pila[cantidad - 1];
         printf("Falta '%c' para cerrar '%c'.\n",
                cierre_de(ultima.simbolo), ultima.simbolo);
@@ -153,8 +167,5 @@ int revisar_codigo(FILE *archivo)
         return 1;
     }
 
-    
-
     return 0;
-
 }
