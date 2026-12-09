@@ -84,6 +84,10 @@ int revisar_codigo(FILE *archivo)
     int anterior = 0;
     int linea_comentario = 0;
     int columna_comentario = 0;
+        int comilla = 0;
+    int escape = 0;
+    int linea_comilla = 0;
+    int columna_comilla = 0;
 
     while ((c = fgetc(archivo)) != EOF) {
         columna++;
@@ -156,6 +160,11 @@ int revisar_codigo(FILE *archivo)
     if (estado == COMENTARIO_BLOQUE) {
         puts("Falta cerrar el comentario con */.");
         marcar_linea(archivo, linea_comentario, columna_comentario);
+        return 1;
+    }
+        if (estado == TEXTO) {
+        puts("Falta cerrar la comilla.");
+        marcar_linea(archivo, linea_comilla, columna_comilla);
         return 1;
     }
 
