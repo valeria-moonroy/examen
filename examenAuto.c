@@ -84,7 +84,7 @@ int revisar_codigo(FILE *archivo)
     int anterior = 0;
     int linea_comentario = 0;
     int columna_comentario = 0;
-        int comilla = 0;
+    int comilla = 0;
     int escape = 0;
     int linea_comilla = 0;
     int columna_comilla = 0;
@@ -103,6 +103,35 @@ int revisar_codigo(FILE *archivo)
             }
 
             anterior = c;
+            continue;
+        }
+                if (estado == TEXTO) {
+            if (escape) {
+                escape = 0;
+            } else if (c == '\\') {
+                escape = 1;
+            } else if (c == comilla) {
+                estado = CODIGO;
+            } else if (c == '\n') {
+                puts("Falta cerrar la comilla.");
+                marcar_linea(archivo, linea_comilla, columna_comilla);
+                return 1;
+            }
+
+            if (c == '\n') {
+                linea++;
+                columna = 0;
+            }
+
+            continue;
+        }
+
+        if (c == '"' || c == '\'') {
+            estado = TEXTO;
+            comilla = c;
+            escape = 0;
+            linea_comilla = linea;
+            columna_comilla = columna;
             continue;
         }
 
@@ -177,4 +206,42 @@ int revisar_codigo(FILE *archivo)
     }
 
     return 0;
+}
+
+int main(void)
+{
+    char ruta[4096];
+
+    printf("Escribe el nombre o la ruta del archivo: ");
+    fflush(stdout);
+
+    if (fgets(ruta, sizeof ruta, stdin) == NULL) {
+        fprintf(stderr, "No se pudo leer la ruta.\n");
+        return 2;
+    }
+
+    ruta[strcspn(ruta, "\n")] = '\0';
+
+    FILE *archivo = fopen(ruta, "r");
+    if (archivo == NULL) {
+        perror(ruta);
+        return 2;
+    }
+
+    if (mostrar_codigo(archivo) != 0 || fseek(archivo, 0, SEEK_SET) != 0) {
+        fprintf(stderr, "No se pudo leer el archivo completo.\n");
+        fclose(archivo);
+        return 2;
+    }
+
+    int resultado = revisar_codigo(archivo);
+    fclose(archivo);
+
+    if (resultado == 0) {
+        puts("Código correcto.");
+    } else if (resultado == 1) {
+        puts(ROJO "Código incorrecto." RESTABLECER);
+    }
+
+    return resultado;
 }
