@@ -221,6 +221,10 @@ int main(void)
     }
 
     ruta[strcspn(ruta, "\n")] = '\0';
+        if (ruta[0] == '\0') {
+        fprintf(stderr, "Escribe el nombre o la ruta del archivo.\n");
+        return 2;
+    }
 
     FILE *archivo = fopen(ruta, "r");
     if (archivo == NULL) {
