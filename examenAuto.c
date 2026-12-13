@@ -17,6 +17,13 @@ typedef enum {
     COMENTARIO_BLOQUE,
     TEXTO
 } Estado;
+
+/*
+ * Busca el símbolo de cierre que corresponde a una apertura
+ * Recibe un carácter
+ * me devuelve ')', ']' o '}', o 0 si el carácter no es una apertura
+ */
+int cierre_de(int simbolo)
 int cierre_de(int simbolo)
 {
     switch (simbolo) {
