@@ -32,6 +32,8 @@ int cierre_de(int simbolo)
         default:  return 0;
     }
 }
+// Recibe el archivo abierto y lo muestra con números de línea
+// Devuelve 0 si pudo leerlo o 2 si falló la lectura
 int mostrar_codigo(FILE *archivo)
 {
     int linea = 1;
@@ -57,6 +59,9 @@ int mostrar_codigo(FILE *archivo)
 
     return ferror(archivo) ? 2 : 0;
 }
+// Recibe el archivo, la línea y la columna del error
+// Muestra esa línea y pone un ^ rojo donde está el error
+// No devuelve ningún valor
 void marcar_linea(FILE *archivo, int linea, int columna)
 {
     rewind(archivo);
@@ -78,7 +83,10 @@ void marcar_linea(FILE *archivo, int linea, int columna)
     printf("%*s" ROJO "^\n" RESTABLECER, columna - 1, "");
     printf(ROJO "Error en línea %d, columna %d\n" RESTABLECER, linea, columna);
 }
-
+// Recibe el archivo abierto y revisa si falta o sobra algún símbolo.
+// Revisa paréntesis, llaves, corchetes, comillas y comentarios.
+// Devuelve 0 si todo lo que revisó está bien, 1 si encontró un error
+// o 2 si no pudo terminar la revisión.
 int revisar_codigo(FILE *archivo)
 {
     int linea = 1;
