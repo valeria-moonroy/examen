@@ -1,21 +1,22 @@
-#include <stdio.h>
-#include <string.h>
+#include <stdio.h> // Para leer archivos y mostrar mensajes
+#include <string.h>// Para quitar el salto de línea de la ruta
 
-#define MAX_APERTURAS 1024
-#define ROJO "\033[1;31m"
-#define RESTABLECER "\033[0m"
+#define MAX_APERTURAS 1024  // Máximo de símbolos abiertos que puedo guardar
+#define ROJO "\033[1;31m"  // Pone en rojo el mensaje del error
+#define RESTABLECER "\033[0m"  // Regresa al color normal
 
+// Guarda un símbolo abierto y el lugar donde apareció
 typedef struct {
-    int simbolo;
-    int linea;
-    int columna;
+    int simbolo; // Símbolo como '(', '[' o '{'
+    int linea; // Línea donde se abrió
+    int columna;  // Posición dentro de esa línea
 } Apertura;
-
+// Indica qué parte del archivo se está leyendo
 typedef enum {
-    CODIGO,
-    COMENTARIO_LINEA,
-    COMENTARIO_BLOQUE,
-    TEXTO
+    CODIGO,   // Código que se revisa.
+    COMENTARIO_LINEA,// Comentario que empieza con //.
+    COMENTARIO_BLOQUE, // Comentario que puede ocupar varias líneas.
+    TEXTO  // Texto entre comillas simples o dobles
 } Estado;
 
 /*
