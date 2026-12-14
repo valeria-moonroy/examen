@@ -221,7 +221,9 @@ int revisar_codigo(FILE *archivo)
 
     return 0;
 }
-
+// Pide la ruta del archivo en la terminal y muestra el resultado.
+// Devuelve 0 si pasó la revisión, 1 si encontró un error
+// o 2 si no pudo completar la revisión.
 int main(void)
 {
     char ruta[4096];
