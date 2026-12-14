@@ -24,7 +24,6 @@ typedef enum {
  * me devuelve ')', ']' o '}', o 0 si el carácter no es una apertura
  */
 int cierre_de(int simbolo)
-int cierre_de(int simbolo)
 {
     switch (simbolo) {
         case '(': return ')';
